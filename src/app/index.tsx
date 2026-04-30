@@ -1,98 +1,47 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import CalculatorButton from '@/components/CalculatorButton'
+import ThemeText from '@/components/ThemeText'
+import { Colors } from '@/constants/Colors'
+import React from 'react'
+import { View } from 'react-native'
+import { globalStyles } from '../../styles/global-styles'
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+const CalculatorApp = () => {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
+    <View style={globalStyles.calculatorContainer}>
+        <View style={{paddingHorizontal: 20, paddingBottom: 20}}>
+            <ThemeText variant='h1'>50 x 5000</ThemeText>
+            <ThemeText variant='h2'>250</ThemeText>
+        </View>
+        {/* Fila de botones */}
+        <View style={globalStyles.row}>
+            <CalculatorButton label="C" blackText onPress={() => console.log('C')} color = {Colors.lightGray} />
+            <CalculatorButton label="+/-" blackText onPress={() => console.log('+/-')} color = {Colors.lightGray} />
+            <CalculatorButton label="del" blackText onPress={() => console.log('del')} color = {Colors.lightGray} />
+            <CalculatorButton label="÷" onPress={() => console.log('÷')} color = {Colors.orange} />
+        </View>
+        {/* Fila de botones */}
+        <View style={globalStyles.row}>
+            <CalculatorButton label="7" onPress={() => console.log('7')}  />
+            <CalculatorButton label="8" onPress={() => console.log('8')}  />
+            <CalculatorButton label="9" onPress={() => console.log('9')}  />
+            <CalculatorButton label="x" onPress={() => console.log('x')} color = {Colors.orange} />
+        </View>
+        {/* Fila de botones */}
+        <View style={globalStyles.row}>
+            <CalculatorButton label="4" onPress={() => console.log('4')}  />
+            <CalculatorButton label="5" onPress={() => console.log('5')}  />
+            <CalculatorButton label="6" onPress={() => console.log('6')}  />
+            <CalculatorButton label="-" onPress={() => console.log('-')} color = {Colors.orange} />
+        </View>
+        {/* Fila de botones */}
+        <View style={globalStyles.row}>
+            <CalculatorButton label="1" blackText onPress={() => console.log('1')} color = {Colors.lightGray} />
+            <CalculatorButton label="2" blackText onPress={() => console.log('2')} color = {Colors.lightGray} />
+            <CalculatorButton label="3" blackText onPress={() => console.log('3')} color = {Colors.lightGray} />
+            <CalculatorButton label="+" onPress={() => console.log('+')} color = {Colors.orange} />
+        </View>
+    </View>
+  )
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
+export default CalculatorApp                    
