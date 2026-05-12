@@ -5,6 +5,15 @@ import React from 'react'
 import { View } from 'react-native'
 import { globalStyles } from '../../styles/global-styles'
 
+// import * as NavigationBar from 'expo-navigation-bar'
+
+// const isApple = Platform.OS === 'ios' || Platform.OS === 'macos';
+
+// if (!isApple) {
+//   NavigationBar.setBackgroundColorAsync(globalStyles.background.backgroundColor)
+//   NavigationBar.setButtonStyleAsync('light')
+// }
+
 const RootLayout = () => {
 
   const [loaded] = useFonts({
